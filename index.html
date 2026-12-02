@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jelajah Nusantara - Destinasi Wisata Indonesia</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- NAVIGASI UTAMA -->
+    <header>
+        <div class="nav-container">
+            <div class="logo"> Jelajah Nusantara</div>
+            <button class="hamburger" id="hamburgerBtn" aria-label="Toggle Navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <nav id="navMenu">
+                <ul class="nav-links">
+                    <li><a href="#beranda" class="nav-link">Beranda</a></li>
+                    <li><a href="#destinasi" class="nav-link">Destinasi</a></li>
+                    <li><a href="#kontak" class="nav-link">Reservasi Form</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- BANNER UTAMA -->
+    <section id="beranda" class="hero">
+        <div class="hero-content">
+            <h1>Temukan Keindahan Indonesia</h1>
+            <p>Jelajahi surga tersembunyi dari pantai tropis hingga pegunungan spektakuler.</p>
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Cari destinasi wisata...">
+                <button type="button" onclick="filterDestinasi()">Cari</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- KONTEN UTAMA: DESTINASI -->
+    <main id="destinasi">
+        <div class="section-title">
+            <h2>Destinasi Pilihan</h2>
+            <p>Pilih kategori wisata favoritmu</p>
+        </div>
+
+        <!-- FILTER KATEGORI -->
+        <div class="filter-buttons">
+            <button class="filter-btn active" onclick="filterKategori('all', this)">Semua</button>
+            <button class="filter-btn" onclick="filterKategori('pantai', this)">Pantai</button>
+            <button class="filter-btn" onclick="filterKategori('gunung', this)">Gunung</button>
+            <button class="filter-btn" onclick="filterKategori('budaya', this)">Budaya</button>
+        </div>
+
+        <!-- GRID DESTINASI -->
+        <section class="destinations-grid" id="destinasiGrid">
+            
+            <article class="card" data-category="pantai" data-title="Raja Ampat">
+                <figure>
+                    <img src="https://images.unsplash.com/photo-1544644181-1484b3fdfc62?auto=format&fit=crop&w=600&q=80" alt="Raja Ampat">
+                    <span class="card-category">Pantai</span>
+                </figure>
+                <div class="card-body">
+                    <h3>Raja Ampat, Papua</h3>
+                    <p>Kepulauan dengan pemandangan bawah laut luar biasa dan pulau karang yang ikonik.</p>
+                    <button class="card-btn" onclick="openModal('Raja Ampat', 'Raja Ampat adalah gugusan kepulauan di Papua Barat yang terkenal dengan keanekaragaman hayati laut tertinggi di dunia. Sangat cocok untuk diving dan snorkeling.')">Lihat Detail</button>
+                </div>
+            </article>
+
+            <article class="card" data-category="gunung" data-title="Gunung Bromo">
+                <figure>
+                    <img src="https://images.unsplash.com/photo-1588668214407-6ea9a6d8c272?auto=format&fit=crop&w=600&q=80" alt="Gunung Bromo">
+                    <span class="card-category">Gunung</span>
+                </figure>
+                <div class="card-body">
+                    <h3>Gunung Bromo, Jawa Timur</h3>
+                    <p>Pesona matahari terbit di atas lautan pasir dan kawah aktif yang menakjubkan.</p>
+                    <button class="card-btn" onclick="openModal('Gunung Bromo', 'Gunung Bromo menyuguhkan pemandangan sunrise berlatar lautan pasir dan keindahan kawah yang memukau para pendaki dan wisatawan.')">Lihat Detail</button>
+                </div>
+            </article>
+
+            <article class="card" data-category="budaya" data-title="Candi Borobudur">
+                <figure>
+                    <img src="https://images.unsplash.com/photo-1596402184320-417e7178b2cd?auto=format&fit=crop&w=600&q=80" alt="Candi Borobudur">
+                    <span class="card-category">Budaya</span>
+                </figure>
+                <div class="card-body">
+                    <h3>Candi Borobudur, Jawa Tengah</h3>
+                    <p>Candi Buddha terbesar di dunia dengan relief bersejarah yang megah.</p>
+                    <button class="card-btn" onclick="openModal('Candi Borobudur', 'Borobudur adalah candi Buddha terbesar abad ke-9 yang diakui UNESCO sebagai warisan budaya dunia dengan keagungan arsitektur stupa.')">Lihat Detail</button>
+                </div>
+            </article>
+
+            <article class="card" data-category="pantai" data-title="Pantai Kuta">
+                <figure>
+                    <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=600&q=80" alt="Pantai Kuta Bali">
+                    <span class="card-category">Pantai</span>
+                </figure>
+                <div class="card-body">
+                    <h3>Pantai Kuta, Bali</h3>
+                    <p>Pantai pasir putih populer dengan pemandangan matahari terbenam yang eksotis.</p>
+                    <button class="card-btn" onclick="openModal('Pantai Kuta', 'Pantai Kuta terkenal dengan gelombang ombaknya yang cocok untuk berselancar serta panorama sunset yang sangat indah di Bali.')">Lihat Detail</button>
+                </div>
+            </article>
+
+        </section>
+    </main>
+
+    <!-- SEKSI FORM RESERVASI / KONTAK -->
+    <section class="form-section" id="kontak">
+        <div class="form-container">
+            <div class="section-title">
+                <h2>Formulir Reservasi Wisata</h2>
+                <p>Isi data di bawah ini untuk konsultasi atau pemesanan paket tur</p>
+            </div>
+            <form id="reservationForm" onsubmit="handleFormSubmit(event)">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="fullName">Nama Lengkap *</label>
+                        <input type="text" id="fullName" name="fullName" placeholder="Masukkan nama Anda" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Alamat Email *</label>
+                        <input type="email" id="email" name="email" placeholder="nama@email.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="destinationSelect">Pilihan Destinasi *</label>
+                        <select id="destinationSelect" name="destinationSelect" required>
+                            <option value="">-- Pilih Destinasi --</option>
+                            <option value="Raja Ampat">Raja Ampat, Papua</option>
+                            <option value="Gunung Bromo">Gunung Bromo, Jawa Timur</option>
+                            <option value="Candi Borobudur">Candi Borobudur, Jawa Tengah</option>
+                            <option value="Pantai Kuta">Pantai Kuta, Bali</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="travelDate">Tanggal Keberangkatan *</label>
+                        <input type="date" id="travelDate" name="travelDate" required>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="message">Catatan / Permintaan Khusus</label>
+                        <textarea id="message" name="message" rows="4" placeholder="Tuliskan pesan atau kebutuhan khusus perjalanan Anda..."></textarea>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn">Kirim Reservasi</button>
+            </form>
+            <div id="formSuccessAlert" class="alert-success"></div>
+        </div>
+    </section>
+
+  
+    <!-- MODAL DETAIL -->
+    <div class="modal" id="detailModal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h2 id="modalTitle">Judul Destinasi</h2>
+            <p id="modalDesc">Deskripsi destinasi akan muncul di sini.</p>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 Jelajah Nusantara. Dibuat sesuai Standar Kompetensi BuktiKarya WEB-02 (C1).</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
